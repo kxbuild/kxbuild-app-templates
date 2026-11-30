@@ -1,0 +1,17 @@
+{
+  "name": {
+    "en": ".NET MAUI App",
+    "zh": ".NET MAUI 应用"
+  },
+  "description": {
+    "en": "Generated with `dotnet new maui` for iOS; the bundle identifier is written to ApplicationId. Needs the .NET 11 SDK with the maui-ios workload.",
+    "zh": "用 `dotnet new maui` 生成 iOS 项目，Bundle Identifier 写入 ApplicationId。需要 .NET 11 SDK 和 maui-ios 工作负载。"
+  },
+  "category": "hybrid",
+  "language": "csharp",
+  "ui": "maui",
+  "order": 75,
+  "requires": [
+    "dotnet"
+  ]
+}

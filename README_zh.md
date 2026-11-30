@@ -4,11 +4,11 @@
 
 **开源的 iOS 项目模板与扩展模板，支持 Windows、Linux、macOS**
 
-本仓库是 [KXBuild](https://github.com/kxbuild/kxbuild) 新建 iOS App 用的 42 个模板：
-11 个项目模板（SwiftUI、Swift 或 Objective-C 的 UIKit、Objective-C + Swift 混编、WKWebView 套壳、CocoaPods、
-Flutter、React Native、Expo、Swift Framework、静态库）和 31 个 target 模板（小组件、实时活动、App Clip、分享、通知、
+本仓库是 [KXBuild](https://github.com/kxbuild/kxbuild) 新建 iOS App 用的 43 个模板：
+12 个项目模板（SwiftUI、Swift 或 Objective-C 的 UIKit、Objective-C + Swift 混编、WKWebView 套壳、CocoaPods、
+Flutter、React Native、Expo、.NET MAUI、Swift Framework、静态库）和 31 个 target 模板（小组件、实时活动、App Clip、分享、通知、
 键盘、Safari、网络和屏幕使用时间等扩展）。
-每个模板生成标准的 `.xcodeproj`，用 KXBuild 即可编译、在 iPhone 上运行并提交 App Store。
+除 .NET MAUI 外，每个模板生成标准的 `.xcodeproj`，用 KXBuild 即可编译、在 iPhone 上运行并提交 App Store。
 
 新建项目用 `kxbuild project create` 或 KXBuild VS Code 插件里的「新建项目」，给已有项目添加 target 用 `kxbuild project add-target`。
 欢迎提建议、提新模板、改进现有模板：直接提 Issue 或 Pull Request。
@@ -29,6 +29,7 @@ Flutter、React Native、Expo、Swift Framework、静态库）和 31 个 target 
 | `flutter_app` | Flutter 应用 | 用 `flutter create` 生成（iOS + Android），Bundle Identifier 写入 Runner target。需要 Flutter SDK。 |
 | `react_native_app` | React Native 应用 | 用 React Native 社区 CLI 生成，`kxbuild doctor` 处理后安装 pods。需要 Node.js 和 CocoaPods。 |
 | `expo_app` | Expo 应用 | 用 `create-expo-app` 生成，`kxbuild doctor` 执行 iOS 的 `expo prebuild` 并安装 pods。需要 Node.js 和 CocoaPods。 |
+| `maui_app` | .NET MAUI 应用 | 用 `dotnet new maui` 生成 iOS 项目，Bundle Identifier 写入 `ApplicationId`，用普通的 `dotnet` 命令构建、运行、发布。需要 .NET 11 SDK 和 `maui-ios` 工作负载（Windows）。 |
 | `framework_swift` | Framework（Swift 动态库） | iOS 动态 Framework：伞头文件 + 一个 public 示例类。 |
 | `lib_static_objc` | 静态库（Objective-C） | 静态库 `lib<Name>.a`，公开头文件复制到 `include/<Name>/`。 |
 
@@ -96,7 +97,7 @@ app_swift/
     AppDelegate.swift …
 ```
 
-模板可以只有 `template.json` + `template.sh`，整个项目由脚本生成（`flutter_app`、`react_native_app`、`expo_app` 就是这样）。
+模板可以只有 `template.json` + `template.sh`，整个项目由脚本生成（`flutter_app`、`react_native_app`、`expo_app`、`maui_app` 就是这样）。
 
 ### template.json
 

@@ -4,11 +4,11 @@
 
 **Open-source iOS project and app extension templates for Windows, Linux and macOS**
 
-This repository holds the 42 templates [KXBuild](https://github.com/kxbuild/kxbuild) uses to create iOS apps:
-11 project templates (SwiftUI, UIKit in Swift or Objective-C, mixed Objective-C + Swift, WKWebView, CocoaPods,
-Flutter, React Native, Expo, a Swift framework and a static library) and 31 target templates (widgets, Live Activities,
+This repository holds the 43 templates [KXBuild](https://github.com/kxbuild/kxbuild) uses to create iOS apps:
+12 project templates (SwiftUI, UIKit in Swift or Objective-C, mixed Objective-C + Swift, WKWebView, CocoaPods,
+Flutter, React Native, Expo, .NET MAUI, a Swift framework and a static library) and 31 target templates (widgets, Live Activities,
 App Clips, share, notification, keyboard, Safari, network and Screen Time extensions).
-Every template produces a standard `.xcodeproj` that builds, runs on iPhone and ships to the App Store with KXBuild.
+Every template except .NET MAUI produces a standard `.xcodeproj` that builds, runs on iPhone and ships to the App Store with KXBuild.
 
 Templates are used by `kxbuild project create` and **New Project** in the KXBuild VS Code plugin (new apps), and by
 `kxbuild project add-target` (new targets in an existing project).
@@ -30,6 +30,7 @@ Create a project with `kxbuild project create -t <id> -n MyApp -b com.example.my
 | `flutter_app` | Flutter App | Generated with `flutter create` (iOS + Android); the bundle identifier is applied to the Runner target. Needs the Flutter SDK. |
 | `react_native_app` | React Native App | Generated with the React Native community CLI, prepared by `kxbuild doctor`, pods installed. Needs Node.js and CocoaPods. |
 | `expo_app` | Expo App | Generated with `create-expo-app`; `kxbuild doctor` runs `expo prebuild` for iOS and the pods are installed. Needs Node.js and CocoaPods. |
+| `maui_app` | .NET MAUI App | Generated with `dotnet new maui` for iOS; the bundle identifier is written to `ApplicationId`. Build, run and publish with the plain `dotnet` commands. Needs the .NET 11 SDK with the `maui-ios` workload (Windows). |
 | `framework_swift` | Framework (Swift) | Dynamic iOS framework with an umbrella header and a public sample class. |
 | `lib_static_objc` | Static Library (Objective-C) | Static library `lib<Name>.a`; public headers are copied to `include/<Name>/`. |
 
@@ -99,7 +100,7 @@ app_swift/
 ```
 
 A template can consist of `template.json` + `template.sh` only, and generate the whole project in the script
-(that is how `flutter_app`, `react_native_app` and `expo_app` work).
+(that is how `flutter_app`, `react_native_app`, `expo_app` and `maui_app` work).
 
 ### template.json
 
