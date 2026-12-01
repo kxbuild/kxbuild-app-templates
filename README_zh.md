@@ -17,21 +17,22 @@ Flutter、React Native、Expo、.NET MAUI、Swift Framework、静态库）和 31
 
 新建项目：`kxbuild project create -t <id> -n MyApp -b com.example.myapp`。
 `kxbuild project templates` 列出本机已安装的模板。
+id 由小写单词和连字符组成，种类在前，如 `app-swiftui`、`app-react-native`、`static-library-objc`。
 
 | id | 模板 | 生成内容 |
 | --- | --- | --- |
-| `app_swiftui` | iOS 应用（SwiftUI） | 单页 SwiftUI 应用：`App` 入口 + `ContentView`，不用 Storyboard。 |
-| `app_swift` | iOS 应用（Swift · UIKit） | Swift 编写的单页 UIKit 应用：Storyboard、SceneDelegate、资源目录。 |
-| `app_objc` | iOS 应用（Objective-C · UIKit） | Objective-C 编写的单页 UIKit 应用：Storyboard、资源目录。 |
-| `app_objc_swift` | iOS 应用（Objective-C + Swift 混编） | Objective-C UIKit 应用并编译 Swift：桥接头文件 + 生成的 `-Swift.h`，双向调用示例。 |
-| `app_swift_cocoapods` | iOS 应用（Swift · CocoaPods） | Swift UIKit 应用加 Podfile，创建时自动 `pod install`，之后编译 `.xcworkspace`。需要 CocoaPods。 |
-| `app_webview` | iOS 应用（WKWebView 套壳 / H5） | 整个界面是一个 WKWebView：加载打包的 `www/` 页面或远程 URL，带进度条、返回手势和 JS ↔ 原生消息桥。 |
-| `flutter_app` | Flutter 应用 | 用 `flutter create` 生成（iOS + Android），Bundle Identifier 写入 Runner target。需要 Flutter SDK。 |
-| `react_native_app` | React Native 应用 | 用 React Native 社区 CLI 生成，`kxbuild doctor` 处理后安装 pods。需要 Node.js 和 CocoaPods。 |
-| `expo_app` | Expo 应用 | 用 `create-expo-app` 生成，`kxbuild doctor` 执行 iOS 的 `expo prebuild` 并安装 pods。需要 Node.js 和 CocoaPods。 |
-| `maui_app` | .NET MAUI 应用 | 用 `dotnet new maui` 生成 iOS 项目，Bundle Identifier 写入 `ApplicationId`，用普通的 `dotnet` 命令构建、运行、发布。需要 .NET 11 SDK 和 `maui-ios` 工作负载（Windows）。 |
-| `framework_swift` | Framework（Swift 动态库） | iOS 动态 Framework：伞头文件 + 一个 public 示例类。 |
-| `lib_static_objc` | 静态库（Objective-C） | 静态库 `lib<Name>.a`，公开头文件复制到 `include/<Name>/`。 |
+| `app-swiftui` | iOS 应用（SwiftUI） | 单页 SwiftUI 应用：`App` 入口 + `ContentView`，不用 Storyboard。 |
+| `app-swift` | iOS 应用（Swift · UIKit） | Swift 编写的单页 UIKit 应用：Storyboard、SceneDelegate、资源目录。 |
+| `app-objc` | iOS 应用（Objective-C · UIKit） | Objective-C 编写的单页 UIKit 应用：Storyboard、资源目录。 |
+| `app-objc-swift` | iOS 应用（Objective-C + Swift 混编） | Objective-C UIKit 应用并编译 Swift：桥接头文件 + 生成的 `-Swift.h`，双向调用示例。 |
+| `app-swift-cocoapods` | iOS 应用（Swift · CocoaPods） | Swift UIKit 应用加 Podfile，创建时自动 `pod install`，之后编译 `.xcworkspace`。需要 CocoaPods。 |
+| `app-webview` | iOS 应用（WKWebView 套壳 / H5） | 整个界面是一个 WKWebView：加载打包的 `www/` 页面或远程 URL，带进度条、返回手势和 JS ↔ 原生消息桥。 |
+| `app-flutter` | Flutter 应用 | 用 `flutter create` 生成（iOS + Android），Bundle Identifier 写入 Runner target。需要 Flutter SDK。 |
+| `app-react-native` | React Native 应用 | 用 React Native 社区 CLI 生成，`kxbuild doctor` 处理后安装 pods。需要 Node.js 和 CocoaPods。 |
+| `app-expo` | Expo 应用 | 用 `create-expo-app` 生成，`kxbuild doctor` 执行 iOS 的 `expo prebuild` 并安装 pods。需要 Node.js 和 CocoaPods。 |
+| `app-maui` | .NET MAUI 应用 | 用 `dotnet new maui` 生成 iOS 项目，Bundle Identifier 写入 `ApplicationId`，用普通的 `dotnet` 命令构建、运行、发布。需要 .NET 11 SDK 和 `maui-ios` 工作负载（Windows）。 |
+| `framework-swift` | Framework（Swift 动态库） | iOS 动态 Framework：伞头文件 + 一个 public 示例类。 |
+| `static-library-objc` | 静态库（Objective-C） | 静态库 `lib<Name>.a`，公开头文件复制到 `include/<Name>/`。 |
 
 ## Target 模板
 
@@ -74,11 +75,11 @@ Flutter、React Native、Expo、.NET MAUI、Swift Framework、静态库）和 31
 
 模板从 KXBuild 安装目录下的 `resources/templates/`（`$KXBUILD_HOME/resources/templates/`）读取。添加自己的模板：
 
-1. 复制一个最接近的现有模板（如 `app_swift`）到新目录，起一个独有的 id，例如 `resources/templates/my_app/`。
+1. 复制一个最接近的现有模板（如 `app-swift`）到新目录，起一个独有的 id，例如 `resources/templates/my-app/`。
    用自己的 id，KXBuild 更新时就不会覆盖它。
 2. 修改 `template.json`（名称、说明、排序）和模板文件。
 3. 运行 `kxbuild project templates`，新模板会出现在列表和插件的「新建项目」里。
-4. 试用：`kxbuild project create -t my_app -n Demo -o <目录>`，再 `kxbuild build <目录>/Demo/Demo.xcodeproj`。
+4. 试用：`kxbuild project create -t my-app -n Demo -o <目录>`，再 `kxbuild build <目录>/Demo/Demo.xcodeproj`。
 
 想让所有人都能用，就把它作为 Pull Request 提交到本仓库。
 
@@ -87,7 +88,7 @@ Flutter、React Native、Expo、.NET MAUI、Swift Framework、静态库）和 31
 每个子目录是一个模板，**目录名就是模板 id**。
 
 ```
-app_swift/
+app-swift/
   template.json            元数据（不会拷进项目）
   template.sh              可选：拷贝完成后在新项目里执行（不会拷进项目）
   template.files/          可选：template.sh 要用的附加文件（不会拷进项目）
@@ -97,7 +98,7 @@ app_swift/
     AppDelegate.swift …
 ```
 
-模板可以只有 `template.json` + `template.sh`，整个项目由脚本生成（`flutter_app`、`react_native_app`、`expo_app`、`maui_app` 就是这样）。
+模板可以只有 `template.json` + `template.sh`，整个项目由脚本生成（`app-flutter`、`app-react-native`、`app-expo`、`app-maui` 就是这样）。
 
 ### template.json
 

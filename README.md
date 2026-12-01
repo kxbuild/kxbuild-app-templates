@@ -18,21 +18,22 @@ Ideas for new templates, fixes and improvements are welcome: open an issue or se
 
 Create a project with `kxbuild project create -t <id> -n MyApp -b com.example.myapp`.
 `kxbuild project templates` lists the templates installed on your machine.
+Ids are lowercase words joined by hyphens, kind first: `app-swiftui`, `app-react-native`, `static-library-objc`.
 
 | id | Template | What you get |
 | --- | --- | --- |
-| `app_swiftui` | iOS App (SwiftUI) | Single-view SwiftUI app: an `App` entry point and a `ContentView`, no storyboards. |
-| `app_swift` | iOS App (Swift, UIKit) | Single-view UIKit app in Swift with a storyboard, scene delegate and asset catalog. |
-| `app_objc` | iOS App (Objective-C, UIKit) | Single-view UIKit app in Objective-C with a storyboard and asset catalog. |
-| `app_objc_swift` | iOS App (Objective-C + Swift) | Objective-C UIKit app that also compiles Swift, with a bridging header and the generated `-Swift.h` calling both ways. |
-| `app_swift_cocoapods` | iOS App (Swift, CocoaPods) | The Swift UIKit app plus a Podfile; `pod install` runs on creation, then build the `.xcworkspace`. Needs CocoaPods. |
-| `app_webview` | iOS App (WKWebView shell) | UIKit app whose whole UI is a WKWebView: bundled `www/` pages or a remote URL, progress bar, back gesture and a JS ↔ native message bridge. |
-| `flutter_app` | Flutter App | Generated with `flutter create` (iOS + Android); the bundle identifier is applied to the Runner target. Needs the Flutter SDK. |
-| `react_native_app` | React Native App | Generated with the React Native community CLI, prepared by `kxbuild doctor`, pods installed. Needs Node.js and CocoaPods. |
-| `expo_app` | Expo App | Generated with `create-expo-app`; `kxbuild doctor` runs `expo prebuild` for iOS and the pods are installed. Needs Node.js and CocoaPods. |
-| `maui_app` | .NET MAUI App | Generated with `dotnet new maui` for iOS; the bundle identifier is written to `ApplicationId`. Build, run and publish with the plain `dotnet` commands. Needs the .NET 11 SDK with the `maui-ios` workload (Windows). |
-| `framework_swift` | Framework (Swift) | Dynamic iOS framework with an umbrella header and a public sample class. |
-| `lib_static_objc` | Static Library (Objective-C) | Static library `lib<Name>.a`; public headers are copied to `include/<Name>/`. |
+| `app-swiftui` | iOS App (SwiftUI) | Single-view SwiftUI app: an `App` entry point and a `ContentView`, no storyboards. |
+| `app-swift` | iOS App (Swift, UIKit) | Single-view UIKit app in Swift with a storyboard, scene delegate and asset catalog. |
+| `app-objc` | iOS App (Objective-C, UIKit) | Single-view UIKit app in Objective-C with a storyboard and asset catalog. |
+| `app-objc-swift` | iOS App (Objective-C + Swift) | Objective-C UIKit app that also compiles Swift, with a bridging header and the generated `-Swift.h` calling both ways. |
+| `app-swift-cocoapods` | iOS App (Swift, CocoaPods) | The Swift UIKit app plus a Podfile; `pod install` runs on creation, then build the `.xcworkspace`. Needs CocoaPods. |
+| `app-webview` | iOS App (WKWebView shell) | UIKit app whose whole UI is a WKWebView: bundled `www/` pages or a remote URL, progress bar, back gesture and a JS ↔ native message bridge. |
+| `app-flutter` | Flutter App | Generated with `flutter create` (iOS + Android); the bundle identifier is applied to the Runner target. Needs the Flutter SDK. |
+| `app-react-native` | React Native App | Generated with the React Native community CLI, prepared by `kxbuild doctor`, pods installed. Needs Node.js and CocoaPods. |
+| `app-expo` | Expo App | Generated with `create-expo-app`; `kxbuild doctor` runs `expo prebuild` for iOS and the pods are installed. Needs Node.js and CocoaPods. |
+| `app-maui` | .NET MAUI App | Generated with `dotnet new maui` for iOS; the bundle identifier is written to `ApplicationId`. Build, run and publish with the plain `dotnet` commands. Needs the .NET 11 SDK with the `maui-ios` workload (Windows). |
+| `framework-swift` | Framework (Swift) | Dynamic iOS framework with an umbrella header and a public sample class. |
+| `static-library-objc` | Static Library (Objective-C) | Static library `lib<Name>.a`; public headers are copied to `include/<Name>/`. |
 
 ## Target templates
 
@@ -76,11 +77,11 @@ Add a target with `kxbuild project add-target -P MyApp.xcodeproj --type <type> -
 Templates are read from the `resources/templates/` folder of your KXBuild installation
 (`$KXBUILD_HOME/resources/templates/`). To add your own:
 
-1. Copy an existing template that is close to what you want, e.g. `app_swift`, to a new folder with a unique id,
-   e.g. `resources/templates/my_app/`. Use an id of your own so that KXBuild updates never overwrite it.
+1. Copy an existing template that is close to what you want, e.g. `app-swift`, to a new folder with a unique id,
+   e.g. `resources/templates/my-app/`. Use an id of your own so that KXBuild updates never overwrite it.
 2. Edit `template.json` (name, description, order) and the files.
 3. Run `kxbuild project templates` — your template shows up in the list and in the plugin's **New Project** picker.
-4. Try it: `kxbuild project create -t my_app -n Demo -o <dir>`, then `kxbuild build <dir>/Demo/Demo.xcodeproj`.
+4. Try it: `kxbuild project create -t my-app -n Demo -o <dir>`, then `kxbuild build <dir>/Demo/Demo.xcodeproj`.
 
 To share it with everyone, send it as a pull request to this repository.
 
@@ -89,7 +90,7 @@ To share it with everyone, send it as a pull request to this repository.
 Each sub-directory is one template; **the directory name is the template id**.
 
 ```
-app_swift/
+app-swift/
   template.json            metadata (not copied into the project)
   template.sh              optional: runs in the new project after copying (not copied)
   template.files/          optional: extra files used by template.sh (not copied)
@@ -100,7 +101,7 @@ app_swift/
 ```
 
 A template can consist of `template.json` + `template.sh` only, and generate the whole project in the script
-(that is how `flutter_app`, `react_native_app`, `expo_app` and `maui_app` work).
+(that is how `app-flutter`, `app-react-native`, `app-expo` and `app-maui` work).
 
 ### template.json
 
