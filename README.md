@@ -38,7 +38,7 @@ Ids are lowercase words joined by hyphens, kind first: `app-swiftui`, `app-react
 ## Target templates
 
 Add a target with `kxbuild project add-target -P MyApp.xcodeproj --type <type> --name <Name>`.
-`kxbuild project add-target --list` lists every type. Template directories are named `target_<type>[_<language>]`.
+`kxbuild project add-target --list` lists every type. Template directories are named `target-<type>[-<language>]`.
 
 | Group | Type | What it does |
 | --- | --- | --- |
@@ -121,7 +121,7 @@ Target templates (`"category": "target"`) also have:
 
 | Key | Meaning |
 | --- | --- |
-| `type` | Value of `--type`. One template per language when a type has several (`target_framework_swift` / `target_framework_objc`). |
+| `type` | Value of `--type`. One template per language when a type has several (`target-framework-swift` / `target-framework-objc`). |
 | `kind` | `app-extension` (PlugIns/), `extensionkit` (Extensions/), `app-clip` (AppClips/), `framework`, `static-library`, `bundle`. |
 | `productType` | Overrides the default product type of the kind (e.g. `com.apple.product-type.app-extension.messages`). |
 | `extensionPoint` | `NSExtensionPointIdentifier` / extension point of the extension. |

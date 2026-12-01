@@ -37,7 +37,7 @@ id 由小写单词和连字符组成，种类在前，如 `app-swiftui`、`app-r
 ## Target 模板
 
 添加 target：`kxbuild project add-target -P MyApp.xcodeproj --type <类型> --name <名称>`。
-`kxbuild project add-target --list` 列出全部类型。模板目录命名为 `target_<类型>[_<语言>]`。
+`kxbuild project add-target --list` 列出全部类型。模板目录命名为 `target-<类型>[-<语言>]`。
 
 | 分组 | 类型 | 作用 |
 | --- | --- | --- |
@@ -118,7 +118,7 @@ Target 模板（`"category": "target"`）另有：
 
 | 字段 | 含义 |
 | --- | --- |
-| `type` | `--type` 的值；同一类型有多种语言时各一个模板（`target_framework_swift` / `target_framework_objc`）。 |
+| `type` | `--type` 的值；同一类型有多种语言时各一个模板（`target-framework-swift` / `target-framework-objc`）。 |
 | `kind` | `app-extension`（PlugIns/）、`extensionkit`（Extensions/）、`app-clip`（AppClips/）、`framework`、`static-library`、`bundle`。 |
 | `productType` | 覆盖该种类默认的产品类型（如 `com.apple.product-type.app-extension.messages`）。 |
 | `extensionPoint` | 扩展点标识。 |
