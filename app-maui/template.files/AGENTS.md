@@ -20,8 +20,11 @@ This is a .NET MAUI app for iOS, built with KXBuild on Windows. Build, run and p
 
 ## Signing
 
-- Development builds are signed with a development certificate (`.p12`), its password file and a `.mobileprovision` profile for `__BUNDLE_ID__`, placed in the `keychain` folder of the KXBuild installation (`%KXBUILD_HOME%\keychain`).
-- For the App Store, add an Apple Distribution certificate and an App Store profile there, and pick the profile with `-p:CodesignProvision="<profile name>"` on `dotnet publish`.
+- A build or install that fails for a signing reason (no certificate, no provisioning profile, the iPhone is not in the profile) is fixed by `kxbuild setup-signing --bundle-id __BUNDLE_ID__ --json`, then building again. It registers the bundle id and the connected iPhone, reuses or issues a certificate and writes the profile into the KXBuild `keychain` folder.
+- It uses the user's App Store Connect API key. Exit code 8 means no key is saved yet: ask the user for the path of their `AuthKey_XXXX.p8` file and its Issuer ID (App Store Connect > Users and Access > Integrations > Team Keys, Admin role; never read or print the file) and run the command once with `--api-key-path <file> --api-issuer-id <id>`. The key is saved for later runs.
+- For an App Store build run it with `--export app-store` first. A distribution certificate is only issued when the team has none; otherwise the command says which `.p12` to copy into the keychain folder.
+- A user who already has a `.p12` and a `.mobileprovision` can put them in a `keychain/` folder in the project instead, with the certificate password in `password.properties` there (`<file>.p12=<password>`).
+- For the App Store build pick the profile with `-p:CodesignProvision="__BUNDLE_ID__ AppStore"` on `dotnet publish`.
 - Entitlements go in `Platforms/iOS/Entitlements.plist`, Info.plist keys in `Platforms/iOS/Info.plist`.
 
 ## Publish to App Store Connect (only when the user asks)

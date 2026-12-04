@@ -33,9 +33,16 @@ This iOS project is built with KXBuild on Windows, Linux and macOS. Use the kxbu
 - Schemes, targets, bundle ids and the built executable path: `kxbuild project info __NAME__.xcodeproj --json`.
 - Add a Swift package: `kxbuild project add-package`; add files or folders outside `__NAME__/` to the project: `kxbuild project add-files`; choose which targets build a file or folder: `kxbuild project set-targets` (`kxbuild project membership` shows the current state); add a target (widget, extension, framework): `kxbuild project add-target`; change build settings: `kxbuild project settings`. Run each with `--help` for its options. Do not edit `project.pbxproj` by hand.
 
+## Signing
+
+- A build or install that fails for a signing reason (no certificate, no provisioning profile, the iPhone is not in the profile) is fixed by `kxbuild setup-signing __NAME__.xcodeproj --json`, then building again. It registers the bundle id and the connected iPhone, reuses or issues a certificate and writes the profile into the KXBuild `keychain` folder.
+- It uses the user's App Store Connect API key. Exit code 8 means no key is saved yet: ask the user for the path of their `AuthKey_XXXX.p8` file and its Issuer ID (App Store Connect > Users and Access > Integrations > Team Keys, Admin role; never read or print the file) and run the command once with `--api-key-path <file> --api-issuer-id <id>`. The key is saved for later runs.
+- For an App Store build run it with `--export app-store` first. A distribution certificate is only issued when the team has none; otherwise the command says which `.p12` to copy into the keychain folder.
+- A user who already has a `.p12` and a `.mobileprovision` can put them in a `keychain/` folder in the project instead, with the certificate password in `password.properties` there (`<file>.p12=<password>`).
+
 ## Device
 
-- The iPhone is connected over USB and has trusted this computer; `kxdevice device list --json` shows it. Installing needs a development-signed build: the `.p12` certificate, its password file and the `.mobileprovision` profile go in a `keychain/` folder in the project.
+- The iPhone is connected over USB and has trusted this computer; `kxdevice device list --json` shows it. Installing needs a development-signed build (see Signing).
 - Logs of the running app: `kxdevice ostrace --pid <pid> --duration 10s --json` (the pid is in `kxbuild run`'s result). Screenshot: `kxdevice instruments screenshot -o shot.png --json`. View hierarchy: `kxdevice viewdebug capture --pid <pid> --json`. Crash reports: `kxdevice crash list`.
 
 ## MCP servers

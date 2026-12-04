@@ -15,7 +15,7 @@ This iOS project is built with KXBuild on Windows, Linux and macOS. Use the kxbu
 - Build, install on the connected iPhone, launch, collect 10 s of its logs and take a screenshot: `kxbuild run ios/Runner.xcworkspace --json --wait-logs 10s --screenshot build/run.png`
 - Re-run the last build without compiling: add `--no-build`; end a running instance first: add `--kill-existing`
 - Run the tests on the device: `kxbuild test ios/Runner.xcworkspace --json`
-- Package a Release .ipa for App Store Connect (an Apple Distribution .p12 and an App Store profile go in `keychain/`): `kxbuild build ios/Runner.xcworkspace -c Release --export app-store --json`
+- Package a Release .ipa for App Store Connect (it needs App Store signing files, see Signing): `kxbuild build ios/Runner.xcworkspace -c Release --export app-store --json`
 
 ## Publish to App Store Connect (only when the user asks)
 
@@ -37,9 +37,16 @@ This iOS project is built with KXBuild on Windows, Linux and macOS. Use the kxbu
 - Add a Swift package: `kxbuild project add-package`; register a file or asset catalog with a target: `kxbuild project add-resource`; add a target (widget, extension, framework): `kxbuild project add-target`; change build settings: `kxbuild project settings`. Run each with `--help` for its options. Do not edit `project.pbxproj` by hand.
 - Flutter plugins and packages: edit `pubspec.yaml`, then `flutter pub get`; the iOS side is picked up by the next `kxbuild build`.
 
+## Signing
+
+- A build or install that fails for a signing reason (no certificate, no provisioning profile, the iPhone is not in the profile) is fixed by `kxbuild setup-signing ios/Runner.xcworkspace --json`, then building again. It registers the bundle id and the connected iPhone, reuses or issues a certificate and writes the profile into the KXBuild `keychain` folder.
+- It uses the user's App Store Connect API key. Exit code 8 means no key is saved yet: ask the user for the path of their `AuthKey_XXXX.p8` file and its Issuer ID (App Store Connect > Users and Access > Integrations > Team Keys, Admin role; never read or print the file) and run the command once with `--api-key-path <file> --api-issuer-id <id>`. The key is saved for later runs.
+- For an App Store build run it with `--export app-store` first. A distribution certificate is only issued when the team has none; otherwise the command says which `.p12` to copy into the keychain folder.
+- A user who already has a `.p12` and a `.mobileprovision` can put them in a `keychain/` folder in the project instead, with the certificate password in `password.properties` there (`<file>.p12=<password>`).
+
 ## Device
 
-- The iPhone is connected over USB and has trusted this computer; `kxdevice device list --json` shows it. Installing needs a development-signed build: the `.p12` certificate, its password file and the `.mobileprovision` profile go in a `keychain/` folder in the project.
+- The iPhone is connected over USB and has trusted this computer; `kxdevice device list --json` shows it. Installing needs a development-signed build (see Signing).
 - Logs of the running app: `kxdevice ostrace --pid <pid> --duration 10s --json` (the pid is in `kxbuild run`'s result). Screenshot: `kxdevice instruments screenshot -o shot.png --json`. View hierarchy: `kxdevice viewdebug capture --pid <pid> --json`. Crash reports: `kxdevice crash list`.
 
 ## MCP servers
